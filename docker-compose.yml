@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-0.5
+    container_name: hf-embeddings
+    ports:
+      - "8080:80"
+    environment:
+      - MODEL_ID=sentence-transformers/all-MiniLM-L6-v2
+      - NUM_THREADS=4
+      - MAX_BATCH_SIZE=32
+    volumes:
+      - ./data:/data
